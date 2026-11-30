@@ -24,6 +24,7 @@ struct coil {
     coil_state_enum coil_state = ready;
     int timedelay = 20000;//microseconds, for allowing custom time delays per stage
     unsigned long time_started_firing;//microseconds, for keeping track of how long coil has been on
+    unsigned long time_stopped_firing;//microseconds, for keeping track of how long coil had fired
 };
 
 // constant total number of coils
@@ -68,19 +69,24 @@ void pulseClock() {
 // to the problem with that function if delay time is > 16000 or whatever
 bool simpleTimeoutTimerMicros(unsigned long start_t, unsigned long max_duration)
 {
+    // record the current time, since each call may be different
+    // even within this function execution
+    unsigned long current_time = micros();
+
     // return true if the current time in microseconds is past
     // the max duration time after the start time
-    if (micros() > (start_t + max_duration))
+    if (current_time > (start_t + max_duration))
     {
         return true;
     }
     // in the rare case where the continuously counting up timer overflows
     // during this timer, just return true. This will make it a shorter-than-
     // normal timeout but at least it's safe from having longer-timeout problems.
-    else if (micros() < start_t)
+    else if (current_time < start_t)
     {
         return true;
     }
+
     // false by default meaning the timer has not timed out
     return false;
 }
@@ -94,11 +100,53 @@ void resetCoils()
     }
 }
 
+// function to compute the amount of time that each coil was on, and write to serial
+void writeCoilTimeIntervalToSerial()
+{
+    // intro
+    Serial.println("Coil fire durations of firing:");
+
+    // variable to hold each firing time duration, in microseconds
+    unsigned long firingTimeDuration;
+
+    // loop through all the coils
+    for (int i = 0; i < NUM_COILS; i++)
+    {
+        // start printing out the line
+        Serial.print("Coil number ");
+        Serial.print(i+1);//0 indexed loop to 1 indexed natural counting
+
+        // safety check in case timer value overflow occurred during firing
+        if (coils[i].time_stopped_firing < coils[i].time_started_firing)
+        {
+            Serial.println(" encountered timer value overflow during its firing!");
+
+            // probably should stop transmitting coil data since the coilgun
+            // would have stopped firing here anyways.
+            break;
+        }
+        else
+        {
+            // compute and store the firing duration for this coil
+            firingTimeDuration = coils[i].time_stopped_firing - coils[i].time_started_firing;
+
+            // print out the fire duration
+            Serial.print(" fired for: ");
+            Serial.print(firingTimeDuration);
+            Serial.println(" microseconds.");
+        }
+    }
+
+    // more readability
+    Serial.println("-------------");
+}
+
 void setup() {
+    // initialize basic pins
     pinMode(FIRE_BUTTON, INPUT_PULLUP);
     pinMode(LED_BUILTIN, OUTPUT);
 
-    // only used for debugging
+    // initialize serial
     Serial.begin(38400);
 
     // initialize shift register pins
@@ -142,20 +190,19 @@ void loop() {
         pulseClock();
 
         // loop through coils and turn one high then low for its duration
-        for (int i = 0; i < NUM_COILS; i++) {
-            // if coil state is "ready", then set to "firing" and set the fire start time
-            if (coils[i].coil_state == ready)
-            {
-                coils[i].coil_state = firing;
-                coils[i].time_started_firing = micros();
-            }
-            else { break; }//if it's not ready then break out
-
+        for (int i = 0; i < NUM_COILS; i++)
+        {
+            // first do safety check to make sure coil exists and should fire
+            // if coil state is NOT "ready" then cancel firing
+            if (coils[i].coil_state != ready)
+            { break; }
             // check if this coil has a sensor pin set, and cancel firing if not.
             if (coils[i].sensor_pin < 0)
-            {
-                break;
-            }
+            { break; }
+
+            // set the coil state to firing and record the start time
+            coils[i].coil_state = firing;
+            coils[i].time_started_firing = micros();
 
             // in this version of the code, the sensor gate is at the END of each stage,
             // and the timer is an emergency timeout timer rather than a typical timer.
@@ -164,12 +211,14 @@ void loop() {
             and
             (digitalRead(coils[i].sensor_pin) == HIGH))//this sensor is HIGH when projectile is NOT in it
             {
-                //TODO...nothing just wait and coil is on?
-                //delayMicroseconds(1);
+                // do nothing and wait while coil is on
             }
 
             // at this point the coil stage finished firing, so set it to "done" state
             coils[i].coil_state = done;
+
+            // record the time the coil finished firing
+            coils[i].time_stopped_firing = micros();
 
             // (repeatedly) make the shift register input low after the first input
             digitalWrite(SHREG_IN, LOW);
@@ -183,6 +232,9 @@ void loop() {
 
         // and reset the coil states
         resetCoils();
+
+        // print all the coils' firing intervals to serial
+        writeCoilTimeIntervalToSerial();
 
         //debouncing and (formerly) keeping stopper electromagnets on.
         delay(500);
