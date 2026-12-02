@@ -23,8 +23,12 @@ In summary, a coilgun is fundamentally a type of electromagnetic motor, a linear
 	- For most coilguns including this one, these are solenoids. Usually the cross-sectional shape is circular, but this project has experimented with flat-plate rectangles as well.
 	- There are usually sets of coils connected as a "phase" in rotating motors, while in coilguns there is usually one coil per "stage".
 - Sensors to detect the position of the armature so the right coil(s) can be turned on or off.
+	- Most coilguns use an infrared photogate sensor, sometimes called "break-beam" sensor.
 - Control circuitry to switch power to specific coils on or off. This could be simply hooking up the coils' switches directly to the sensors in some ways, or using a microcontroller to have more complex switching behavior.
 	- In this coilgun project, a microcontroller has been used so far, but a more simple logic circuit could be developed.
+Rotary motors often have multiple coils connected in "phases", whereas coilguns usually have one coil per "stage". They serve the same function of shifting the magnetic field and force on the armature continually forwards.
+
+Here is an illustration of the main parts, considering only one coil stage:![](simple%20coilgun%20schematic.png)
 
 # Contents
 This repo has files and instructions to do or make the following to construct the current (starting) version of the prototype:
