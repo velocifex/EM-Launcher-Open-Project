@@ -62,6 +62,8 @@ The project goal is proven to be feasible with existing commodity components! Se
 	- FreeCAD and ElmerFEM together would work great for this.
 - Try different projectile shapes like the typical cylinder or maybe hollow ring/tube. The coils' cross-sectional shape would be different but the strategy to optimize them would be the same.
 	- All existing switching and sensing components could be reused regardless of coil shape.
+- Add ferromagnetic cores to the coils, allowing them to have higher inductance with no increase to resistance.
+	- Would laminated electrical (a.k.a. transformer) steel sheet cut-outs or ferrite ceramic shapes be better? Consider: saturation field, frequency response for eddy currents, cost and availability.
 
 # Other Good Coilgun Projects
 - Levi Janssen
