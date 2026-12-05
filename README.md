@@ -1,3 +1,6 @@
+#### Links
+[GitHub](https://github.com/velocifex/EM-Launcher-Open-Project) [Codeberg](https://codeberg.org/velocifex/EM-Launcher-Open-Project)
+
 # Open-Source Electromagnetic Launcher (Coilgun) Development
 This is a project to continually improve and implement open-source designs for coilguns, which are a type of electromagnetic (E.M.) launcher. This repository has files and information about the hardware and software for the designs under development.
 ![](coilgun%20banner%20mockup%20and%20real.png)
@@ -63,7 +66,7 @@ The project goal is proven to be feasible with existing commodity components! Se
 - Try different projectile shapes like the typical cylinder or maybe hollow ring/tube. The coils' cross-sectional shape would be different but the strategy to optimize them would be the same.
 	- All existing switching and sensing components could be reused regardless of coil shape.
 - Add ferromagnetic cores to the coils, allowing them to have higher inductance with no increase to resistance.
-	- Would laminated electrical (a.k.a. transformer) steel sheet cut-outs or ferrite ceramic shapes be better? Consider: saturation field, frequency response for eddy currents, cost and availability.
+	- Would laminated electrical (a.k.a. transformer or silicon) steel sheet cut-outs or ferrite ceramic shapes be better? Consider: saturation field, frequency response for eddy currents, cost and availability. Also should use non-grain-oriented steel if going that route which is better for motors, as opposed to grain-oriented steel used in transformers.
 
 # Other Good Coilgun Projects
 - Levi Janssen
