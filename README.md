@@ -1,8 +1,10 @@
 ### Links
-- Repo mirrors: [GitHub](https://github.com/velocifex/EM-Launcher-Open-Project) [Codeberg](https://codeberg.org/velocifex/EM-Launcher-Open-Project)
-- Development discussion: [Codeberg](https://codeberg.org/velocifex/EM-Launcher-Open-Project/issues)
-	- Currently using only Codeberg because it is more open-source friendly and may be a better place to discuss. Having discussion focused in one place is better also, so GitHub issues is not being used at the same time. Anyone with a GitHub account can directly make a Codeberg account from that, no extra signup needed.
-	- For general discussion, or if it is more suitable for development too, a Matrix chatroom might be made soon.
+- Repo mirrors:
+	- [GitHub](https://github.com/velocifex/EM-Launcher-Open-Project)
+	- [Codeberg](https://codeberg.org/velocifex/EM-Launcher-Open-Project)
+- Development discussion:
+	- General discussion, like development or just anyone interested, is on [Matrix](https://matrix.to/#/#coilgunstuff:matrix.org) which can be accessed by clients like Element (free to sign up and stuff).
+	- More formalized discussion on [Codeberg (on the issues page)](https://codeberg.org/velocifex/EM-Launcher-Open-Project/issues)
 
 # Open-Source Electromagnetic Launcher (Coilgun) Development
 This is a project to continually improve and implement open-source designs for coilguns, which are a type of electromagnetic (E.M.) launcher. This repository has files and information about the hardware and software for the designs under development.
